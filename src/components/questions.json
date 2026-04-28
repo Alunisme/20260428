@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "type": "single",
+    "text": "關於 Vue 3 的 Composition API，下列哪一個函式主要用來宣告「深層響應式物件」？",
+    "options": ["ref", "reactive", "computed", "watch"],
+    "answer": 1,
+    "explanation": "reactive 主要用於宣告物件、陣列等複雜型別的深層響應式狀態；而 ref 雖然也可以，但更常用於基本型別（如字串、數字）。"
+  },
+  {
+    "id": 2,
+    "type": "single",
+    "text": "在 Vue 3 中，若要實作跨多層級元件的資料傳遞（依賴注入），避免 Props Drilling，應使用哪一組 API？",
+    "options": ["provide / inject", "emit / on", "props / emit", "Vuex"],
+    "answer": 0,
+    "explanation": "provide 與 inject 可以讓祖先元件提供資料，並由任何子孫元件直接注入使用，有效解決跨多層級傳遞的問題。"
+  },
+  {
+    "id": 3,
+    "type": "single",
+    "text": "Vue 3 引入了哪一個內建元件，可以將子節點渲染到 DOM 結構中不同於父元件的指定位置（如 body 結尾）？",
+    "options": ["Transition", "KeepAlive", "Teleport", "Suspense"],
+    "answer": 2,
+    "explanation": "Teleport (傳送門) 可以將內部包含的 DOM 節點「傳送」到指定的 DOM 元素下，非常適合用來製作 Modal 或對話框。"
+  },
+  {
+    "id": 4,
+    "type": "single",
+    "text": "下列何者是 Vue 3 生命週期中，用來取代 Vue 2 `mounted` 的 Composition API hook？",
+    "options": ["onBeforeMount", "onMounted", "onUpdated", "onCreated"],
+    "answer": 1,
+    "explanation": "在 Composition API 中對應 mounted 生命週期的 hook 是 onMounted()。而 created 階段的邏輯現在可以直接寫在 setup() 中。"
+  },
+  {
+    "id": 5,
+    "type": "single",
+    "text": "在 Vue 的單層元件 (SFC) 中，若希望 CSS 樣式只作用於當前元件，應在 <style> 標籤加上什麼屬性？",
+    "options": ["scoped", "module", "global", "local"],
+    "answer": 0,
+    "explanation": "加上 scoped 屬性後，Vue 會自動為該元件的 HTML 元素加上唯一的 data 屬性（如 data-v-xxx），藉此限制 CSS 的作用範圍。"
+  },
+  {
+    "id": 6,
+    "type": "multiple",
+    "text": "關於 Vue 3 的 ref 和 reactive，下列敘述何者正確？ (複選)",
+    "options": ["ref 主要用於基本型別，reactive 用於物件", "存取 ref 的值必須透過 .value", "reactive 建立的物件可以被重新賦值", "ref 內部若是物件，底層會自動使用 reactive"],
+    "answer": [0, 1, 3],
+    "explanation": "reactive 建立的代理物件不能直接被重新賦值，否則會失去響應性，必須修改其屬性。其他三項敘述皆為正確觀念。"
+  },
+  {
+    "id": 7,
+    "type": "multiple",
+    "text": "以下哪些是 Vue Router 4 (for Vue 3) 的正確用法？ (複選)",
+    "options": ["使用 createRouter 來建立路由實例", "使用 createWebHistory() 來啟用 History 模式", "動態路由參數的語法是 /:id", "路由模式設定為 mode: 'history'"],
+    "answer": [0, 1, 2],
+    "explanation": "在 Vue Router 4 中，mode 選項已被移除，改為直接傳入 history 實例 (如 createWebHistory() 或 createWebHashHistory())。"
+  },
+  {
+    "id": 8,
+    "type": "fill",
+    "text": "在 Vue 中，要讓一個元素或元件在滿足特定條件時才被渲染至 DOM，應使用 v- 開頭的哪個指令？",
+    "options": [],
+    "answer": "v-if",
+    "explanation": "v-if 會確保在條件為 false 時，元素及其子元件會被完全銷毀和移除；而 v-show 僅是透過 CSS display 屬性來切換顯示與隱藏。"
+  }
+]
